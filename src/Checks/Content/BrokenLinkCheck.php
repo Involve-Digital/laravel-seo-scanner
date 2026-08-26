@@ -50,7 +50,6 @@ class BrokenLinkCheck implements Check
             return true;
         }
 
-        dd($content = collect($content));
         $content = collect($content)
             ->unique()
             ->filter(fn ($value) => $value !== null)
