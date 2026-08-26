@@ -50,7 +50,9 @@ class BrokenLinkCheck implements Check
             return true;
         }
 
-        $content = collect($content)->filter(fn ($value) => $value !== null)
+        $content = collect($content)
+            ->unique()
+            ->filter(fn ($value) => $value !== null)
             ->map(fn ($link) => addBaseIfRelativeUrl($link, $this->url))
             ->filter(function ($link) {
                 return $this->isValidLink($link) && ! $this->isExcludedLink($link);
