@@ -69,7 +69,9 @@ class JavascriptSizeCheck implements Check
                 return false;
             }
 
-            if (! str_contains($url, 'http')) {
+            if (str_starts_with($url, '//')) {
+                $url = 'https:' . $url;
+            } elseif (! str_starts_with($url, 'http://') && ! str_starts_with($url, 'https://')) {
                 $url = url($url);
             }
 
